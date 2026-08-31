@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/db/">
+    <File Path="db/CreateDatabaseAndTables.sql" />
+    <File Path="db/SeedData.sql" />
+    <File Path="db/StoredProcedures.sql" />
+  </Folder>
+  <Folder Name="/docs/">
+    <File Path="docs/Тестовое задание (базовое).docx" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/FourAConsulting.Core/FourAConsulting.Core.csproj" />
+    <Project Path="src/FourAConsulting.Mvc/FourAConsulting.Mvc.csproj" />
+    <Project Path="src/FourAConsulting.WebForms/FourAConsulting.WebForms.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FourAConsulting.IntegrationTests/FourAConsulting.IntegrationTests.csproj" />
+    <Project Path="tests/FourAConsulting.Tests/FourAConsulting.Tests.csproj" />
+  </Folder>
+</Solution>

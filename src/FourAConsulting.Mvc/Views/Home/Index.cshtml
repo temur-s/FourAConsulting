@@ -1,0 +1,49 @@
+﻿@model IEnumerable<FourAConsulting.Core.Models.Book>
+
+@{
+    ViewData["Title"] = "Home - Library";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Library Books</h2>
+    <a asp-controller="Book" asp-action="Create" class="btn btn-primary">+ Add New Book</a>
+</div>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Year</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if(Model != null && Model.Any())
+        {
+            foreach(var item in Model)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.Title</td>
+                    <td>@item.Author</td>
+                    <td>@item.PublishYear</td>
+                    <td>
+                        <a asp-controller="Book" asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info text-white">View</a>
+                        <a asp-controller="Book" asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Edit</a>
+                        <form asp-controller="Book" asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline" onsubmit="return confirm('Delete this book?');">
+                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="5" class="text-center text-muted">No books found in the database.</td>
+            </tr>
+        }
+    </tbody>
+</table>
